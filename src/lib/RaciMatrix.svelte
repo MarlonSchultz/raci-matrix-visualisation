@@ -5,6 +5,7 @@
   import { raciData, roleColors, roleLabels } from './data';
   import RaciLegend from './RaciLegend.svelte';
   import RaciDetails from './RaciDetails.svelte';
+  import RaciEditor from './RaciEditor.svelte';
   import { exportMatrixAsCSV, exportMatrixAsJSON, exportMatrixAsHTML } from './exportUtils';
 
   export let data: RaciEntry[] = raciData;
@@ -20,6 +21,7 @@
   let selectedEntry: RaciEntry | null = null;
   let taskFilter = '';
   let filteredData: RaciEntry[] = data;
+  let showEditor = false;
 
   // D3 Force Simulation
   let simulation: d3.Simulation<any, undefined>;
@@ -339,6 +341,16 @@
     }
   }
 
+  function handleEditorSave(event: CustomEvent<RaciEntry[]>) {
+    data = event.detail;
+    filteredData = data;
+    showEditor = false;
+  }
+
+  function handleEditorCancel() {
+    showEditor = false;
+  }
+
   onMount(() => {
     if (container) {
       initializeMatrix();
@@ -378,6 +390,9 @@
       <button class="reset-btn" on:click={resetHighlight}>
         Reset
       </button>
+      <button class="editor-btn" on:click={() => showEditor = true}>
+        Edit Data
+      </button>
     </div>
   </div>
   
@@ -401,6 +416,13 @@
     <RaciDetails {selectedEntry} {highlightState} />
   </div>
 </div>
+
+<RaciEditor 
+  data={data} 
+  visible={showEditor} 
+  on:save={handleEditorSave}
+  on:cancel={handleEditorCancel}
+/>
 
 <style>
   .raci-matrix {
@@ -517,6 +539,21 @@
 
   .reset-btn:hover {
     background: #2563eb;
+  }
+
+  .editor-btn {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+
+  .editor-btn:hover {
+    background: #7c3aed;
   }
 
   .matrix-container {

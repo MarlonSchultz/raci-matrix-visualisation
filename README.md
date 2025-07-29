@@ -26,6 +26,7 @@ An interactive visualization of a RACI matrix, developed with Svelte, TypeScript
   - ⚫ **I** (Informed) - Gray
 - **Interactive Highlights**: Click on nodes or connections for detailed views
 - **Export Functions**: CSV, JSON and HTML export
+- **Data Editor**: Built-in JSON editor for modifying RACI data
 - **Responsive Design**: Works on different screen sizes
 - **TypeScript**: Fully typed for better maintainability
 
@@ -60,6 +61,14 @@ npm run build
 - **JSON Export**: Exports the data as JSON
 - **HTML Export**: Exports a formatted HTML table
 
+### Data Editor
+
+- **Edit Data**: Click the "Edit Data" button to open the JSON editor
+- **Real-time Validation**: JSON syntax and structure validation
+- **Format JSON**: Automatically format and validate JSON
+- **Add Sample Entry**: Quick way to add new entries
+- **Reset**: Revert to original data
+
 ## 🏗️ Project Structure
 
 ```
@@ -70,6 +79,7 @@ src/
 │   ├── RaciMatrix.svelte     # Main component
 │   ├── RaciLegend.svelte     # Legend component
 │   ├── RaciDetails.svelte    # Details component
+│   ├── RaciEditor.svelte     # JSON editor component
 │   ├── exportUtils.ts        # Export functions
 │   └── __tests__/            # Unit tests
 ├── routes/
