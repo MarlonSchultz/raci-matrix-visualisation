@@ -2,6 +2,20 @@
 
 An interactive visualization of a RACI matrix, developed with Svelte, TypeScript and D3.js.
 
+## 📸 Screenshots
+
+### Overview - All Tasks and Persons
+![Overview](overview.png)
+*Complete RACI matrix showing all tasks (blue rectangles) and persons (green circles) with their connections*
+
+### Highlighted Person with Details
+![Person Details](person-details.png)
+*Detailed view when clicking on a person node, showing all associated tasks and roles*
+
+### Filtered View for a Person
+![Filtered View](filtered-view.png)
+*Filtered view showing only tasks and connections for a specific person*
+
 ## 🎯 Features
 
 - **Interactive Visualization**: Node-based representation of tasks and persons
